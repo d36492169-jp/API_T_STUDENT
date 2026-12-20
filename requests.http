@@ -1,0 +1,119 @@
+### Variables de entorno
+# Cambia esta URL por la de Vercel cuando despliegues, ej: https://tu-api.vercel.app
+@baseUrl = https://api-t-student.vercel.app
+@token =
+
+### ---------------------------------------------------------
+### 1. LOGIN COMO ADMINISTRADOR (Copia el access_token aquí)
+### ---------------------------------------------------------
+# @name loginAdmin
+POST {{baseUrl}}/login
+Content-Type: application/x-www-form-urlencoded
+
+username=admin&password=admin123
+
+### Guardar token automáticamente (si usas REST Client en VS Code)
+@tokenAdmin = {{loginAdmin.response.body.access_token}}
+
+
+### ---------------------------------------------------------
+### 2. LOGIN COMO USUARIO NORMAL (alumno)
+### ---------------------------------------------------------
+# @name loginAlumno
+POST {{baseUrl}}/login
+Content-Type: application/x-www-form-urlencoded
+
+username=alumno&password=alumno123
+
+@tokenAlumno = {{loginAlumno.response.body.access_token}}
+
+
+### ---------------------------------------------------------
+### 3. PRUEBA t DE STUDENT - MUESTRAS INDEPENDIENTES (Válida)
+### ---------------------------------------------------------
+POST {{baseUrl}}/analisis/t-student
+Content-Type: application/json
+Authorization: Bearer {{tokenAlumno}}
+
+{
+  "tipo_prueba": "independientes",
+  "muestra_1": [12.5, 14.2, 13.8, 15.0, 14.5],
+  "muestra_2": [10.1, 11.4, 10.9, 12.2, 11.8],
+  "alfa": 0.05,
+  "varianzas_iguales": true,
+  "cola": "two-sided"
+}
+
+
+### ---------------------------------------------------------
+### 4. PRUEBA t DE STUDENT - MUESTRAS DEPENDIENTES / PAREADAS
+### ---------------------------------------------------------
+POST {{baseUrl}}/analisis/t-student
+Content-Type: application/json
+Authorization: Bearer {{tokenAlumno}}
+
+{
+  "tipo_prueba": "dependientes",
+  "muestra_1": [80, 85, 78, 90, 88, 76],
+  "muestra_2": [72, 79, 75, 82, 80, 71],
+  "alfa": 0.05,
+  "cola": "greater"
+}
+
+
+### ---------------------------------------------------------
+### 5. PRUEBA DE VALIDACIÓN DE ERROR (Muestras pareadas de distinto tamaño)
+### Debe devolver HTTP 422 con el formato de error estandarizado
+### ---------------------------------------------------------
+POST {{baseUrl}}/analisis/t-student
+Content-Type: application/json
+Authorization: Bearer {{tokenAlumno}}
+
+{
+  "tipo_prueba": "dependientes",
+  "muestra_1": [10, 20, 30],
+  "muestra_2": [15, 25],
+  "alfa": 0.05
+}
+
+
+### ---------------------------------------------------------
+### 6. VER HISTORIAL DE ANÁLISIS (Según el rol del token)
+### ---------------------------------------------------------
+GET {{baseUrl}}/analisis/historial
+Authorization: Bearer {{tokenAlumno}}
+
+
+### ---------------------------------------------------------
+### 7. PRUEBA DE AUTORIZACIÓN (Alumno intentando ver usuarios - Debe dar 403)
+### ---------------------------------------------------------
+GET {{baseUrl}}/admin/usuarios
+Authorization: Bearer {{tokenAlumno}}
+
+
+### ---------------------------------------------------------
+### 8. LISTAR USUARIOS (Solo Administrador - 200 OK)
+### ---------------------------------------------------------
+GET {{baseUrl}}/admin/usuarios
+Authorization: Bearer {{tokenAdmin}}
+
+
+### ---------------------------------------------------------
+### 9. CREAR NUEVO USUARIO (Solo Administrador - 201 Created)
+### ---------------------------------------------------------
+POST {{baseUrl}}/admin/usuarios
+Content-Type: application/json
+Authorization: Bearer {{tokenAdmin}}
+
+{
+  "username": "docente",
+  "password": "docente123",
+  "rol": "usuario"
+}
+
+
+### ---------------------------------------------------------
+### 10. ELIMINAR UN ANÁLISIS POR ID (Solo Administrador)
+### ---------------------------------------------------------
+DELETE {{baseUrl}}/admin/analisis/1
+Authorization: Bearer {{tokenAdmin}}
