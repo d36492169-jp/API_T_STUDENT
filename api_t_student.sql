@@ -1,0 +1,2 @@
+INSERT INTO "api_t_student1" ("id", "username", "password", "rol") VALUES (1, 'admin', 'admin123', 'admin');
+INSERT INTO "api_t_student1" ("id", "username", "password", "rol") VALUES (2, 'estudiante1', 'estudiante123', 'usuario');

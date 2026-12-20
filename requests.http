@@ -1,7 +1,7 @@
 ### Variables de entorno
 # Cambia esta URL por la de Vercel cuando despliegues, ej: https://tu-api.vercel.app
 @baseUrl = https://api-t-student.vercel.app
-@token =
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhZG1pbiIsInJvbCI6ImFkbWluIiwiZXhwIjoxNzk3ODA4NDIxfQ.MPaDpcanN0q-0I4Swdp1Mm6YLRp7TY2H4G_ADt5Jk5I
 
 ### ---------------------------------------------------------
 ### 1. LOGIN COMO ADMINISTRADOR (Copia el access_token aquí)

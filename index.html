@@ -3,156 +3,826 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>API REST - Pruebas t de Student</title>
+  <title>Pruebas de Hipótesis: t de Student | API REST</title>
   <style>
     :root {
-      --primary: #1f3a5f;
-      --primary-hover: #2c5282;
-      --danger: #c53030;
-      --bg: #f4f6f9;
-      --card: #ffffff;
-      --border: #d1d5db;
+      --primary: #16324f;
+      --primary-light: #244e78;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+      --bg: #eef2f6;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --success: #15803d;
+      --success-soft: #dcfce7;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 25px rgba(15, 23, 42, 0.10);
+      --radius: 12px;
+      --transition: all 0.22s ease;
     }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
-      font-family: system-ui, -apple-system, Arial, sans-serif;
-      max-width: 900px;
-      margin: 24px auto;
-      padding: 0 16px;
-      background: var(--bg);
-      color: #1f2937;
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: radial-gradient(circle at top right, #e2e8f0 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
     }
-    h1, h2 { color: var(--primary); margin-top: 0; }
-    .card {
-      background: var(--card);
-      padding: 20px;
+
+    .hidden {
+      display: none !important;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-in {
+      animation: fadeSlideUp 0.28s ease forwards;
+    }
+
+    /* Pantalla de Inicio de Sesión Centrada */
+    .login-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 430px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      box-shadow: var(--shadow-md);
+      transition: var(--transition);
+    }
+
+    .login-brand {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .login-badge {
+      display: inline-block;
+      background: #e0f2fe;
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .login-brand h1 {
+      margin: 0 0 6px;
+      font-size: 1.45rem;
+      color: var(--primary);
+    }
+
+    .login-brand p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .demo-box {
+      background: var(--surface-alt);
+      border: 1px dashed var(--border);
       border-radius: 8px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      padding: 10px 12px;
+      font-size: 0.83rem;
+      color: var(--muted);
       margin-bottom: 18px;
     }
-    label { font-weight: 600; display: block; margin-top: 8px; font-size: 0.92rem; }
-    input, select, textarea, button {
-      width: 100%;
-      padding: 10px;
-      margin: 6px 0 10px;
-      box-sizing: border-box;
-      border-radius: 5px;
-      border: 1px solid var(--border);
-      font-size: 0.95rem;
+
+    .demo-box strong {
+      color: var(--text);
     }
+
+    /* Contenedor Principal */
+    .app-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    .topbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .topbar-title h1 {
+      margin: 0;
+      font-size: 1.3rem;
+      color: var(--primary);
+    }
+
+    .topbar-title span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .role-pill {
+      background: #e2e8f0;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    /* Navegación por pestañas */
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 8px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-btn {
+      flex: 1 1 160px;
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .tab-btn:hover {
+      background: var(--surface-alt);
+      color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(22, 50, 79, 0.22);
+    }
+
+    /* Tarjetas y Formularios */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+      transition: var(--transition);
+    }
+
+    .card:hover {
+      box-shadow: var(--shadow-md);
+    }
+
+    .card h2 {
+      margin: 0 0 6px;
+      font-size: 1.15rem;
+      color: var(--primary);
+    }
+
+    .card-subtitle {
+      margin: 0 0 16px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.94rem;
+      font-family: inherit;
+      color: var(--text);
+      background: var(--surface);
+      margin-bottom: 14px;
+      transition: var(--transition);
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(36, 78, 120, 0.14);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 64px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 14px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .checkbox-row:hover {
+      border-color: var(--primary-light);
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: auto;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .checkbox-row span {
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    /* Botones */
     button {
       background: var(--primary);
-      color: white;
+      color: #ffffff;
       border: none;
-      cursor: pointer;
+      border-radius: 8px;
+      padding: 11px 16px;
+      font-size: 0.93rem;
       font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
-    button:hover { background: var(--primary-hover); }
-    .btn-danger { background: var(--danger); width: auto; padding: 8px 14px; }
-    .btn-secondary { background: #4b5563; }
-    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .flex-between { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .error { background: #fee2e2; color: #991b1b; padding: 12px; border-radius: 6px; margin-top: 10px; }
-    .success { background: #dcfce7; color: #166534; padding: 12px; border-radius: 6px; margin-top: 10px; }
-    pre {
-      background: #f1f5f9;
-      padding: 12px;
-      border-radius: 6px;
-      overflow-x: auto;
+
+    button:hover:not(:disabled) {
+      background: var(--primary-light);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(22, 50, 79, 0.18);
+    }
+
+    button:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    .btn-secondary {
+      background: #475569;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #334155;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: #991b1b;
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
       font-size: 0.85rem;
     }
-    .hidden { display: none; }
-    @media (max-width: 600px) { .row { grid-template-columns: 1fr; } }
+
+    /* Spinner de carga */
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: inline-block;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Alertas */
+    .alert {
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+      animation: fadeSlideUp 0.22s ease;
+    }
+
+    .alert-error {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+
+    .alert-success {
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid #bbf7d0;
+    }
+
+    .alert-warn {
+      background: var(--warn-soft);
+      color: var(--warn);
+      border: 1px solid #fde68a;
+    }
+
+    /* Resultados Estadísticos */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    .metric-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+      transition: var(--transition);
+    }
+
+    .metric-box:hover {
+      border-color: var(--primary-light);
+      transform: translateY(-2px);
+    }
+
+    .metric-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .metric-value {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-top: 4px;
+    }
+
+    .decision-banner {
+      padding: 14px 16px;
+      border-radius: 10px;
+      margin: 12px 0;
+      border-left: 5px solid;
+    }
+
+    .decision-reject {
+      background: #f0fdf4;
+      border-color: var(--success);
+      color: #14532d;
+    }
+
+    .decision-fail-reject {
+      background: #f8fafc;
+      border-color: var(--primary-light);
+      color: #0f172a;
+    }
+
+    .interp-box {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      color: #0c4a6e;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+    }
+
+    /* Conceptualización desplegable */
+    .concepts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    details.concept-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 14px;
+      transition: var(--transition);
+    }
+
+    details.concept-item:hover {
+      border-color: var(--primary-light);
+    }
+
+    details.concept-item[open] {
+      background: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    details.concept-item summary {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--primary);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    details.concept-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.concept-item summary::after {
+      content: "+";
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    details.concept-item[open] summary::after {
+      content: "−";
+    }
+
+    details.concept-item p {
+      margin: 8px 0 0;
+      font-size: 0.87rem;
+      color: var(--text);
+    }
+
+    /* Confirmación inline de eliminación */
+    .confirm-box {
+      background: var(--warn-soft);
+      border: 1px solid #fcd34d;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 14px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.84rem;
+      margin: 10px 0 0;
+    }
+
+    @media (max-width: 768px) {
+      .grid-2,
+      .grid-3,
+      .metrics-grid,
+      .concepts-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .login-card {
+        padding: 24px 18px;
+      }
+    }
   </style>
 </head>
 <body>
-  <h1>Pruebas de Hipótesis: t de Student</h1>
 
-  <!-- Login -->
-  <div id="loginCard" class="card">
-    <h2>Iniciar Sesión</h2>
-    <p><small>Credenciales de prueba: <b>admin / admin123</b> (Administrador) | <b>estudiante1 / estudiante123</b> (Usuario)</small></p>
-    <label>Usuario</label>
-    <input type="text" id="username" placeholder="Ej. estudiante1 o admin">
-    <label>Contraseña</label>
-    <input type="password" id="password" placeholder="Tu contraseña">
-    <button onclick="login()">Ingresar</button>
-    <div id="loginMsg"></div>
-  </div>
-
-  <!-- Panel Principal -->
-  <div id="appCard" class="hidden">
-    <div class="card flex-between">
-      <span id="userInfo"></span>
-      <button onclick="logout()" class="btn-danger">Cerrar sesión</button>
-    </div>
-
-    <div class="card">
-      <h2>Ejecutar Prueba t de Student</h2>
-      <div class="row">
-        <div>
-          <label>Tipo de prueba</label>
-          <select id="tipoPrueba">
-            <option value="independientes">Muestras Independientes</option>
-            <option value="dependientes">Muestras Dependientes (Pareadas)</option>
-          </select>
-        </div>
-        <div>
-          <label>Cola de la prueba</label>
-          <select id="cola">
-            <option value="two-sided">Bilateral (two-sided)</option>
-            <option value="greater">Cola derecha (greater)</option>
-            <option value="less">Cola izquierda (less)</option>
-          </select>
-        </div>
+  <!-- VENTANA DE INICIO DE SESIÓN CENTRADA -->
+  <section id="loginView" class="login-wrapper">
+    <div class="login-card animate-in">
+      <div class="login-brand">
+        <div class="login-badge">Análisis Estadístico · FastAPI</div>
+        <h1>Prueba t de Student</h1>
+        <p>Inicia sesión para ejecutar pruebas de hipótesis y consultar tu historial.</p>
       </div>
 
-      <label>Muestra 1 (valores separados por comas)</label>
-      <textarea id="muestra1" rows="2">12.5, 14.2, 13.8, 15.0, 14.5</textarea>
-
-      <label>Muestra 2 (valores separados por comas)</label>
-      <textarea id="muestra2" rows="2">10.1, 11.4, 10.9, 12.2, 11.8</textarea>
-
-      <div class="row">
-        <div>
-          <label>Nivel de significancia (α)</label>
-          <input type="number" id="alfa" step="0.01" value="0.05" min="0.001" max="0.99">
-        </div>
-        <div style="display:flex; align-items:center; padding-top:22px;">
-          <label style="display:flex; align-items:center; gap:8px; margin:0; font-weight:normal;">
-            <input type="checkbox" id="varianzasIguales" checked style="width:auto; margin:0;">
-            Asumir varianzas iguales (solo independientes)
-          </label>
-        </div>
+      <div class="demo-box">
+        <strong>Credenciales de prueba:</strong><br>
+        Administrador: <strong>admin</strong> / <strong>admin123</strong><br>
+        Usuario: <strong>estudiante1</strong> / <strong>estudiante123</strong>
       </div>
 
-      <button onclick="ejecutarAnalisis()">Ejecutar Análisis</button>
-      <div id="resultadoBox"></div>
-    </div>
+      <label for="username">Usuario</label>
+      <input type="text" id="username" placeholder="Ej. estudiante1 o admin" autocomplete="username">
 
-    <div class="card">
-      <h2>Historial de Análisis</h2>
-      <button class="btn-secondary" onclick="cargarHistorial()">Actualizar Historial</button>
-      <pre id="historialBox">Presiona "Actualizar Historial" para consultar los registros guardados.</pre>
-    </div>
+      <label for="password">Contraseña</label>
+      <input type="password" id="password" placeholder="Ingresa tu contraseña" autocomplete="current-password">
 
-    <div id="adminCard" class="card hidden">
-      <h2>Panel de Administrador</h2>
-      <div class="row">
-        <button onclick="listarUsuarios()">Ver Usuarios Registrados</button>
-        <button class="btn-danger" style="width:100%;" onclick="eliminarAnalisis()">Eliminar Análisis por ID</button>
+      <button id="loginBtn" class="btn-full" onclick="login()">Ingresar al sistema</button>
+      <div id="loginMsg"></div>
+    </div>
+  </section>
+
+  <!-- APLICACIÓN PRINCIPAL -->
+  <main id="appView" class="app-shell hidden">
+    <header class="topbar animate-in">
+      <div class="topbar-title">
+        <h1>Pruebas de Hipótesis: t de Student</h1>
+        <span>Muestras independientes, prueba de Welch y muestras dependientes</span>
       </div>
-      <label>ID de análisis a eliminar</label>
-      <input type="number" id="deleteId" placeholder="Ej. 1" min="1">
-      <pre id="adminBox"></pre>
-    </div>
-  </div>
+      <div class="topbar-actions">
+        <span id="userInfo" class="role-pill"></span>
+        <button class="btn-danger btn-sm" onclick="logout()">Cerrar sesión</button>
+      </div>
+    </header>
+
+    <nav class="nav-tabs" aria-label="Secciones de la aplicación">
+      <button id="tab-analisis" class="tab-btn active" onclick="cambiarSeccion('analisis')">
+        📐 Análisis t de Student
+      </button>
+      <button id="tab-conceptos" class="tab-btn" onclick="cambiarSeccion('conceptos')">
+        📘 Guías Conceptuales
+      </button>
+      <button id="tab-historial" class="tab-btn" onclick="cambiarSeccion('historial')">
+        🕒 Historial
+      </button>
+      <button id="tab-admin" class="tab-btn hidden" onclick="cambiarSeccion('admin')">
+        🛡️ Administración
+      </button>
+    </nav>
+
+    <!-- SECCIÓN 1: ANÁLISIS -->
+    <section id="sec-analisis" class="sec-panel animate-in">
+      <div class="card">
+        <h2>Configurar y Ejecutar Prueba t de Student</h2>
+        <p class="card-subtitle">Ingresa dos muestras numéricas separadas por comas. El cálculo estadístico se procesa en la API.</p>
+
+        <div class="grid-2">
+          <div>
+            <label for="tipoPrueba">Tipo de prueba</label>
+            <select id="tipoPrueba" onchange="actualizarOpcionesPrueba()">
+              <option value="independientes">Muestras Independientes</option>
+              <option value="dependientes">Muestras Dependientes (Pareadas)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="cola">Cola de la prueba (Hipótesis alternativa)</label>
+            <select id="cola">
+              <option value="two-sided">Bilateral (two-sided: μ₁ ≠ μ₂)</option>
+              <option value="greater">Cola derecha (greater: μ₁ &gt; μ₂)</option>
+              <option value="less">Cola izquierda (less: μ₁ &lt; μ₂)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label for="muestra1">Muestra 1 (valores separados por comas)</label>
+            <textarea id="muestra1" rows="2">12.5, 14.2, 13.8, 15.0, 14.5</textarea>
+          </div>
+
+          <div>
+            <label for="muestra2">Muestra 2 (valores separados por comas)</label>
+            <textarea id="muestra2" rows="2">10.1, 11.4, 10.9, 12.2, 11.8</textarea>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label for="alfa">Nivel de significancia (α)</label>
+            <input type="number" id="alfa" step="0.01" value="0.05" min="0.001" max="0.999">
+          </div>
+
+          <div id="varianzasContainer">
+            <label>&nbsp;</label>
+            <label class="checkbox-row" for="varianzasIguales">
+              <input type="checkbox" id="varianzasIguales" checked>
+              <span>Asumir varianzas iguales (t de Student; desmarcar para Welch)</span>
+            </label>
+          </div>
+        </div>
+
+        <button id="ejecutarBtn" class="btn-full" onclick="ejecutarAnalisis()">Ejecutar Análisis</button>
+        <div id="formValidacionMsg"></div>
+      </div>
+
+      <div id="resultadoCard" class="card hidden">
+        <h2>Resultados del Análisis</h2>
+        <div id="resultadoBox"></div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: CONCEPTUALIZACIÓN BREVE -->
+    <section id="sec-conceptos" class="sec-panel hidden animate-in">
+      <div class="card">
+        <h2>Conceptos Clave de la Prueba t de Student</h2>
+        <p class="card-subtitle">Haz clic en cada tarjeta desplegable para consultar una explicación breve y directa.</p>
+
+        <div class="concepts-grid">
+          <details class="concept-item" open>
+            <summary>¿Qué es la prueba t de Student?</summary>
+            <p>Es una prueba estadística paramétrica que evalúa si existe diferencia significativa entre las medias de dos grupos o condiciones cuando la desviación estándar poblacional es desconocida y las muestras son relativamente pequeñas.</p>
+          </details>
+
+          <details class="concept-item">
+            <summary>¿Qué son las muestras independientes?</summary>
+            <p>Son dos grupos formados por observaciones o sujetos distintos sin relación directa entre sí (por ejemplo, un grupo de control y otro experimental).</p>
+          </details>
+
+          <details class="concept-item">
+            <summary>¿Qué son las muestras dependientes o pareadas?</summary>
+            <p>Son mediciones vinculadas entre sí, como evaluar al mismo grupo antes y después de una intervención o comparar pares emparejados bajo condiciones equivalentes.</p>
+          </details>
+
+          <details class="concept-item">
+            <summary>¿Qué es la hipótesis nula (H0)?</summary>
+            <p>Es la afirmación de partida que plantea ausencia de efecto o igualdad (por ejemplo, que la diferencia entre medias es cero) hasta que los datos muestrales aporten evidencia en contra.</p>
+          </details>
+
+          <details class="concept-item">
+            <summary>¿Qué es la hipótesis alternativa (H1)?</summary>
+            <p>Es la hipótesis contraria a H0 y representa lo que se busca contrastar: que existe diferencia entre las medias (bilateral) o que una media es mayor o menor que la otra (unilateral).</p>
+          </details>
+
+          <details class="concept-item">
+            <summary>¿Qué significa el nivel de significancia (α)?</summary>
+            <p>Es el umbral máximo de probabilidad de cometer un error tipo I (rechazar H0 cuando en realidad es verdadera). Un valor habitual es α = 0.05 (5 %).</p>
+          </details>
+
+          <details class="concept-item">
+            <summary>¿Qué es el p-valor?</summary>
+            <p>Es la probabilidad de obtener un estadístico tan extremo o más que el observado asumiendo que H0 es cierta. Si p-valor &lt; α, suele rechazarse H0.</p>
+          </details>
+
+          <details class="concept-item">
+            <summary>¿Qué representa el estadístico t?</summary>
+            <p>Mide cuántas unidades de error estándar se aleja la diferencia observada respecto al valor hipotético bajo H0, indicando la magnitud y dirección del contraste.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: HISTORIAL -->
+    <section id="sec-historial" class="sec-panel hidden animate-in">
+      <div class="card">
+        <h2>Historial de Análisis</h2>
+        <p class="card-subtitle">Consulta los análisis almacenados en la base de datos según tu rol.</p>
+        <button id="historialBtn" class="btn-secondary" onclick="cargarHistorial()">Actualizar Historial</button>
+        <div id="historialMsg"></div>
+        <pre id="historialBox">Presiona "Actualizar Historial" para consultar los registros guardados.</pre>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4: ADMINISTRACIÓN -->
+    <section id="sec-admin" class="sec-panel hidden animate-in">
+      <div class="card">
+        <h2>Panel de Administrador</h2>
+        <p class="card-subtitle">Gestión de usuarios y eliminación de registros de análisis.</p>
+
+        <div class="grid-2">
+          <div>
+            <button id="usuariosBtn" class="btn-full" onclick="listarUsuarios()">Ver Usuarios Registrados</button>
+          </div>
+          <div>
+            <label for="deleteId">ID de análisis a eliminar</label>
+            <input type="number" id="deleteId" placeholder="Ej. 1" min="1">
+            <button id="eliminarBtn" class="btn-danger btn-full" onclick="solicitarEliminacion()">Eliminar Análisis por ID</button>
+          </div>
+        </div>
+
+        <div id="confirmacionEliminarBox" class="confirm-box hidden">
+          <span id="confirmacionTexto"></span>
+          <div style="display:flex; gap:8px;">
+            <button class="btn-danger btn-sm" onclick="confirmarEliminarAnalisis()">Sí, eliminar</button>
+            <button class="btn-secondary btn-sm" onclick="cancelarEliminacion()">Cancelar</button>
+          </div>
+        </div>
+
+        <div id="adminMsg"></div>
+        <pre id="adminBox">Selecciona una acción administrativa para ver la respuesta de la API.</pre>
+      </div>
+    </section>
+  </main>
 
 <script>
   const API_BASE = window.location.origin;
   let token = localStorage.getItem("token") || "";
   let rol = localStorage.getItem("rol") || "";
+  let idPendienteEliminar = null;
 
-  if (token) mostrarApp();
+  if (token) {
+    mostrarApp();
+    actualizarOpcionesPrueba();
+  }
+
+  function cambiarSeccion(nombre) {
+    document.querySelectorAll(".sec-panel").forEach(panel => panel.classList.add("hidden"));
+    document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.remove("active"));
+
+    const targetPanel = document.getElementById(`sec-${nombre}`);
+    const targetTab = document.getElementById(`tab-${nombre}`);
+
+    if (targetPanel) {
+      targetPanel.classList.remove("hidden");
+      targetPanel.classList.remove("animate-in");
+      void targetPanel.offsetWidth;
+      targetPanel.classList.add("animate-in");
+    }
+    if (targetTab) {
+      targetTab.classList.add("active");
+    }
+  }
+
+  function actualizarOpcionesPrueba() {
+    const tipo = document.getElementById("tipoPrueba").value;
+    const varContainer = document.getElementById("varianzasContainer");
+    if (tipo === "dependientes") {
+      varContainer.classList.add("hidden");
+    } else {
+      varContainer.classList.remove("hidden");
+    }
+  }
 
   async function parseRespuestaSegura(res) {
     const texto = await res.text();
@@ -160,8 +830,17 @@
     try {
       return JSON.parse(texto);
     } catch {
-      return { mensaje: texto };
+      return { estado: "error", mensaje: texto };
     }
+  }
+
+  function setCargando(btnId, cargando, textoNormal, textoCarga) {
+    const btn = document.getElementById(btnId);
+    if (!btn) return;
+    btn.disabled = cargando;
+    btn.innerHTML = cargando
+      ? `<span class="spinner"></span><span>${textoCarga}</span>`
+      : textoNormal;
   }
 
   async function login() {
@@ -170,7 +849,7 @@
     const msg = document.getElementById("loginMsg");
 
     if (!user || !pass) {
-      msg.innerHTML = `<div class="error">Ingresa usuario y contraseña.</div>`;
+      msg.innerHTML = `<div class="alert alert-error">Ingresa tu usuario y contraseña para continuar.</div>`;
       return;
     }
 
@@ -178,12 +857,15 @@
     form.append("username", user);
     form.append("password", pass);
 
+    setCargando("loginBtn", true, "Ingresar al sistema", "Verificando credenciales...");
+    msg.innerHTML = "";
+
     try {
       const res = await fetch(`${API_BASE}/login`, { method: "POST", body: form });
       const data = await parseRespuestaSegura(res);
 
-      if (!res.ok) {
-        msg.innerHTML = `<div class="error">${data.mensaje || `Error al iniciar sesión (${res.status})`}</div>`;
+      if (!res.ok || data.estado === "error") {
+        msg.innerHTML = `<div class="alert alert-error">${data.mensaje || `Error al iniciar sesión (${res.status})`}</div>`;
         return;
       }
 
@@ -191,18 +873,29 @@
       rol = data.rol;
       localStorage.setItem("token", token);
       localStorage.setItem("rol", rol);
-      msg.innerHTML = "";
       mostrarApp();
+      actualizarOpcionesPrueba();
     } catch (err) {
-      msg.innerHTML = `<div class="error">No se pudo conectar con la API.</div>`;
+      msg.innerHTML = `<div class="alert alert-error">No se pudo conectar con la API. Verifica tu conexión o el servidor.</div>`;
+    } finally {
+      setCargando("loginBtn", false, "Ingresar al sistema", "Verificando credenciales...");
     }
   }
 
   function mostrarApp() {
-    document.getElementById("loginCard").classList.add("hidden");
-    document.getElementById("appCard").classList.remove("hidden");
-    document.getElementById("userInfo").innerHTML = `Sesión activa | Rol: <b>${rol.toUpperCase()}</b>`;
-    document.getElementById("adminCard").classList.toggle("hidden", rol !== "admin");
+    document.getElementById("loginView").classList.add("hidden");
+    document.getElementById("appView").classList.remove("hidden");
+    document.getElementById("userInfo").textContent = `Rol activo: ${rol.toUpperCase()}`;
+
+    const adminTab = document.getElementById("tab-admin");
+    if (rol === "admin") {
+      adminTab.classList.remove("hidden");
+    } else {
+      adminTab.classList.add("hidden");
+      if (!document.getElementById("sec-admin").classList.contains("hidden")) {
+        cambiarSeccion("analisis");
+      }
+    }
   }
 
   function logout() {
@@ -210,30 +903,80 @@
     localStorage.removeItem("rol");
     token = "";
     rol = "";
-    document.getElementById("appCard").classList.add("hidden");
-    document.getElementById("loginCard").classList.remove("hidden");
+    idPendienteEliminar = null;
+    document.getElementById("password").value = "";
+    document.getElementById("loginMsg").innerHTML = "";
+    document.getElementById("appView").classList.add("hidden");
+    document.getElementById("loginView").classList.remove("hidden");
   }
 
-  function parseMuestra(texto) {
-    return texto
-      .split(",")
-      .map(v => v.trim())
-      .filter(v => v !== "")
-      .map(v => Number(v))
-      .filter(v => !Number.isNaN(v));
+  function parsearMuestraEstricto(texto) {
+    const partes = texto.split(",").map(v => v.trim()).filter(v => v !== "");
+    const valores = [];
+    for (const p of partes) {
+      const num = Number(p);
+      if (Number.isNaN(num) || !Number.isFinite(num)) {
+        return { error: `Valor no numérico detectado: "${p}"` };
+      }
+      valores.push(num);
+    }
+    return { valores };
+  }
+
+  function generarInterpretacion(r) {
+    const rechazo = r.decision && r.decision.toLowerCase().includes("rechazar") && !r.decision.toLowerCase().includes("no rechazar");
+    if (rechazo) {
+      return `Dado que p (${r.p_valor}) es menor que α (${r.alfa}), la diferencia observada resulta estadísticamente significativa y respalda la hipótesis alternativa bajo el contraste ${r.cola}.`;
+    }
+    return `Dado que el p-valor (${r.p_valor}) no es inferior a α (${r.alfa}), los datos disponibles no aportan evidencia suficiente para descartar la igualdad o condición planteada en H0.`;
   }
 
   async function ejecutarAnalisis() {
+    const tipoPrueba = document.getElementById("tipoPrueba").value;
+    const cola = document.getElementById("cola").value;
+    const alfa = parseFloat(document.getElementById("alfa").value);
+    const varianzasIguales = document.getElementById("varianzasIguales").checked;
+
+    const m1 = parsearMuestraEstricto(document.getElementById("muestra1").value);
+    const m2 = parsearMuestraEstricto(document.getElementById("muestra2").value);
+    const valMsg = document.getElementById("formValidacionMsg");
+    const resCard = document.getElementById("resultadoCard");
+    const resBox = document.getElementById("resultadoBox");
+
+    valMsg.innerHTML = "";
+
+    if (m1.error) {
+      valMsg.innerHTML = `<div class="alert alert-error">Muestra 1: ${m1.error}</div>`;
+      return;
+    }
+    if (m2.error) {
+      valMsg.innerHTML = `<div class="alert alert-error">Muestra 2: ${m2.error}</div>`;
+      return;
+    }
+    if (m1.valores.length < 2 || m2.valores.length < 2) {
+      valMsg.innerHTML = `<div class="alert alert-error">Cada muestra debe contener al menos 2 valores numéricos.</div>`;
+      return;
+    }
+    if (tipoPrueba === "dependientes" && m1.valores.length !== m2.valores.length) {
+      valMsg.innerHTML = `<div class="alert alert-error">En muestras dependientes, Muestra 1 (${m1.valores.length}) y Muestra 2 (${m2.valores.length}) deben tener igual cantidad de datos.</div>`;
+      return;
+    }
+    if (Number.isNaN(alfa) || alfa <= 0 || alfa >= 1) {
+      valMsg.innerHTML = `<div class="alert alert-error">El nivel de significancia (α) debe ser un número mayor que 0 y menor que 1.</div>`;
+      return;
+    }
+
     const payload = {
-      tipo_prueba: document.getElementById("tipoPrueba").value,
-      muestra_1: parseMuestra(document.getElementById("muestra1").value),
-      muestra_2: parseMuestra(document.getElementById("muestra2").value),
-      alfa: parseFloat(document.getElementById("alfa").value),
-      varianzas_iguales: document.getElementById("varianzasIguales").checked,
-      cola: document.getElementById("cola").value
+      tipo_prueba: tipoPrueba,
+      muestra_1: m1.valores,
+      muestra_2: m2.valores,
+      alfa: alfa,
+      varianzas_iguales: varianzasIguales,
+      cola: cola
     };
 
-    const box = document.getElementById("resultadoBox");
+    setCargando("ejecutarBtn", true, "Ejecutar Análisis", "Calculando en la API...");
+
     try {
       const res = await fetch(`${API_BASE}/analisis/t-student`, {
         method: "POST",
@@ -245,54 +988,172 @@
       });
       const data = await parseRespuestaSegura(res);
 
-      if (!res.ok) {
-        box.innerHTML = `<div class="error"><b>Error:</b> ${data.mensaje || `HTTP ${res.status}`}<pre>${JSON.stringify(data.errores || data, null, 2)}</pre></div>`;
+      if (!res.ok || data.estado === "error") {
+        resCard.classList.remove("hidden");
+        resBox.innerHTML = `
+          <div class="alert alert-error">
+            <strong>${data.mensaje || `Error HTTP ${res.status}`}</strong>
+            <pre>${JSON.stringify(data.errores || data, null, 2)}</pre>
+          </div>
+        `;
         return;
       }
 
       const r = data.resultados;
-      box.innerHTML = `
-        <div class="success">
-          <b>${r.metodo}</b> (ID registro: #${data.id_registro})<br>
-          Estadístico t: <b>${r.estadistico_t}</b> | p-valor: <b>${r.p_valor}</b> | gl: <b>${r.grados_libertad}</b><br>
-          Decisión: <b>${r.decision}</b><br>
-          ${r.conclusion}
+      const esRechazo = r.decision && r.decision.toLowerCase().includes("rechazar") && !r.decision.toLowerCase().includes("no rechazar");
+      const bannerClass = esRechazo ? "decision-banner decision-reject" : "decision-banner decision-fail-reject";
+
+      resCard.classList.remove("hidden");
+      resBox.innerHTML = `
+        <div class="alert alert-success">
+          ${data.mensaje || "Análisis realizado correctamente"} · <strong>Registro #${data.id_registro}</strong> · <strong>${r.metodo}</strong>
         </div>
+
+        <div class="metrics-grid">
+          <div class="metric-box">
+            <div class="metric-label">Estadístico t</div>
+            <div class="metric-value">${r.estadistico_t}</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">p-valor</div>
+            <div class="metric-value">${r.p_valor}</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Grados de libertad (gl)</div>
+            <div class="metric-value">${r.grados_libertad}</div>
+          </div>
+        </div>
+
+        <div class="${bannerClass}">
+          <div><strong>Decisión estadística:</strong> ${r.decision} (α = ${r.alfa})</div>
+          <div style="margin-top:4px;">${r.conclusion}</div>
+        </div>
+
+        <div class="interp-box">
+          <strong>Interpretación:</strong> ${generarInterpretacion(r)}
+        </div>
+
+        <h3 style="margin:12px 0 6px; font-size:1rem; color:var(--primary);">Estadísticos Descriptivos</h3>
         <pre>${JSON.stringify(r.estadisticos_descriptivos, null, 2)}</pre>
       `;
+      resCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
     } catch (err) {
-      box.innerHTML = `<div class="error">Error de conexión con la API.</div>`;
+      resCard.classList.remove("hidden");
+      resBox.innerHTML = `<div class="alert alert-error">Error de conexión con la API al ejecutar el análisis.</div>`;
+    } finally {
+      setCargando("ejecutarBtn", false, "Ejecutar Análisis", "Calculando en la API...");
     }
   }
 
   async function cargarHistorial() {
-    const res = await fetch(`${API_BASE}/analisis/historial`, {
-      headers: { "Authorization": `Bearer ${token}` }
-    });
-    const data = await parseRespuestaSegura(res);
-    document.getElementById("historialBox").textContent = JSON.stringify(data, null, 2);
+    const msg = document.getElementById("historialMsg");
+    const box = document.getElementById("historialBox");
+    msg.innerHTML = "";
+    setCargando("historialBtn", true, "Actualizar Historial", "Consultando...");
+
+    try {
+      const res = await fetch(`${API_BASE}/analisis/historial`, {
+        headers: { "Authorization": `Bearer ${token}` }
+      });
+      const data = await parseRespuestaSegura(res);
+
+      if (!res.ok || data.estado === "error") {
+        msg.innerHTML = `<div class="alert alert-error">${data.mensaje || `Error al cargar historial (${res.status})`}</div>`;
+        box.textContent = JSON.stringify(data, null, 2);
+        return;
+      }
+
+      const contenido = data.datos ?? data;
+      msg.innerHTML = `<div class="alert alert-success">${data.mensaje || "Historial consultado correctamente"}</div>`;
+      box.textContent = JSON.stringify(contenido, null, 2);
+    } catch (err) {
+      msg.innerHTML = `<div class="alert alert-error">No se pudo obtener el historial desde la API.</div>`;
+    } finally {
+      setCargando("historialBtn", false, "Actualizar Historial", "Consultando...");
+    }
   }
 
   async function listarUsuarios() {
-    const res = await fetch(`${API_BASE}/admin/usuarios`, {
-      headers: { "Authorization": `Bearer ${token}` }
-    });
-    const data = await parseRespuestaSegura(res);
-    document.getElementById("adminBox").textContent = JSON.stringify(data, null, 2);
+    const msg = document.getElementById("adminMsg");
+    const box = document.getElementById("adminBox");
+    msg.innerHTML = "";
+    setCargando("usuariosBtn", true, "Ver Usuarios Registrados", "Cargando usuarios...");
+
+    try {
+      const res = await fetch(`${API_BASE}/admin/usuarios`, {
+        headers: { "Authorization": `Bearer ${token}` }
+      });
+      const data = await parseRespuestaSegura(res);
+
+      if (!res.ok || data.estado === "error") {
+        msg.innerHTML = `<div class="alert alert-error">${data.mensaje || `Error (${res.status})`}</div>`;
+        box.textContent = JSON.stringify(data, null, 2);
+        return;
+      }
+
+      const contenido = data.datos ?? data;
+      msg.innerHTML = `<div class="alert alert-success">${data.mensaje || "Usuarios listados correctamente"}</div>`;
+      box.textContent = JSON.stringify(contenido, null, 2);
+    } catch (err) {
+      msg.innerHTML = `<div class="alert alert-error">Error de conexión al consultar usuarios.</div>`;
+    } finally {
+      setCargando("usuariosBtn", false, "Ver Usuarios Registrados", "Cargando usuarios...");
+    }
   }
 
-  async function eliminarAnalisis() {
-    const id = document.getElementById("deleteId").value;
-    if (!id) {
-      document.getElementById("adminBox").textContent = "Ingresa un ID válido para eliminar.";
+  function solicitarEliminacion() {
+    const idInput = document.getElementById("deleteId").value.trim();
+    const msg = document.getElementById("adminMsg");
+    const confirmBox = document.getElementById("confirmacionEliminarBox");
+    msg.innerHTML = "";
+
+    const idNum = Number(idInput);
+    if (!idInput || !Number.isInteger(idNum) || idNum < 1) {
+      confirmBox.classList.add("hidden");
+      msg.innerHTML = `<div class="alert alert-error">Ingresa un ID numérico válido mayor o igual a 1.</div>`;
       return;
     }
-    const res = await fetch(`${API_BASE}/admin/analisis/${id}`, {
-      method: "DELETE",
-      headers: { "Authorization": `Bearer ${token}` }
-    });
-    const data = await parseRespuestaSegura(res);
-    document.getElementById("adminBox").textContent = JSON.stringify(data, null, 2);
+
+    idPendienteEliminar = idNum;
+    document.getElementById("confirmacionTexto").textContent =
+      `¿Confirmas eliminar permanentemente el análisis con ID #${idNum}?`;
+    confirmBox.classList.remove("hidden");
+  }
+
+  function cancelarEliminacion() {
+    idPendienteEliminar = null;
+    document.getElementById("confirmacionEliminarBox").classList.add("hidden");
+  }
+
+  async function confirmarEliminarAnalisis() {
+    if (!idPendienteEliminar) return;
+    const id = idPendienteEliminar;
+    const msg = document.getElementById("adminMsg");
+    const box = document.getElementById("adminBox");
+
+    document.getElementById("confirmacionEliminarBox").classList.add("hidden");
+    setCargando("eliminarBtn", true, "Eliminar Análisis por ID", "Eliminando...");
+
+    try {
+      const res = await fetch(`${API_BASE}/admin/analisis/${id}`, {
+        method: "DELETE",
+        headers: { "Authorization": `Bearer ${token}` }
+      });
+      const data = await parseRespuestaSegura(res);
+
+      if (!res.ok || data.estado === "error") {
+        msg.innerHTML = `<div class="alert alert-error">${data.mensaje || `Error al eliminar (${res.status})`}</div>`;
+      } else {
+        msg.innerHTML = `<div class="alert alert-success">${data.mensaje || `Análisis #${id} eliminado correctamente`}</div>`;
+        document.getElementById("deleteId").value = "";
+      }
+      box.textContent = JSON.stringify(data, null, 2);
+    } catch (err) {
+      msg.innerHTML = `<div class="alert alert-error">Error de conexión al intentar eliminar el análisis.</div>`;
+    } finally {
+      idPendienteEliminar = null;
+      setCargando("eliminarBtn", false, "Eliminar Análisis por ID", "Eliminando...");
+    }
   }
 </script>
 </body>
